@@ -1,0 +1,4919 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quản lý học sinh - 35 tuần</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+    --paper:#FFF9E8;
+    --paper-line:#F1E4B8;
+    --margin-red:#E8A6A6;
+
+    --ink:#4A4033;
+    --ink-soft:#827563;
+    --card:#FFFDF6;
+
+    /* ===== 4 TỔ ===== */
+    --to1:#E98B8B;
+    --to1-bg:#FFF0EF;
+    --to1-dark:#A94E4E;
+
+    --to2:#78A9D8;
+    --to2-bg:#EEF6FF;
+    --to2-dark:#416F9F;
+
+    --to3:#82BE91;
+    --to3-bg:#EFFAF1;
+    --to3-dark:#4C8B5B;
+
+    --to4:#E9B96E;
+    --to4-bg:#FFF6E7;
+    --to4-dark:#A56E22;
+
+    /* ===== GIÁO VIÊN ===== */
+    --admin:#9B83C4;
+    --admin-bg:#F4EEFC;
+    --admin-dark:#6E5794;
+
+    /* ===== TRANG TRÍ ===== */
+    --yellow:#F6D978;
+    --yellow-light:#FFF3BD;
+    --yellow-dark:#C79A24;
+
+    --pink:#F3B6B6;
+    --blue:#A9CDED;
+    --green:#B5DDBD;
+    --orange:#F2C98E;
+    --purple:#CDBCE8;
+
+    /* ===== BÓNG ===== */
+    --shadow:
+        0 4px 14px rgba(116, 91, 45, 0.10),
+        0 1px 3px rgba(116, 91, 45, 0.06);
+
+    --shadow-hover:
+        0 7px 20px rgba(116, 91, 45, 0.16);
+}
+
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    color:var(--text);
+    background:
+        repeating-linear-gradient(
+            #faf7ed 0px,
+            #faf7ed 31px,
+            #dfe7ed 32px
+        );
+    min-height:100vh;
+}
+
+button,input,select,textarea{
+    font:inherit;
+}
+
+button{
+    border:0;
+    border-radius:9px;
+    padding:10px 14px;
+    cursor:pointer;
+    font-weight:700;
+}
+
+button:hover{
+    filter:brightness(1.08);
+}
+
+button:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.delete-student-btn{
+    background:#d94b4b !important;
+    color:#fff !important;
+    opacity:1 !important;
+    visibility:visible !important;
+    pointer-events:auto !important;
+    cursor:pointer !important;
+    position:relative !important;
+    z-index:50 !important;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:11px;
+    border:1px solid #d7d2c5;
+    border-radius:9px;
+    background:#fffdf8;
+}
+
+textarea{
+    min-height:80px;
+    resize:vertical;
+}
+
+.hidden{
+    display:none!important;
+}
+
+.btn-purple{background:var(--purple);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-orange{background:var(--orange);color:#fff}
+.btn-yellow{background:#9b741d;color:#fff}
+.btn-gray{background:#e9e5d9;color:var(--text)}
+
+header{
+    color:#fff;
+    padding:15px 22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:var(--purple);
+}
+
+header h2{
+    margin:0;
+    font-size:21px;
+}
+
+.container{
+    max-width:1250px;
+    margin:auto;
+    padding:22px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:14px;
+    margin-bottom:20px;
+}
+
+.card{
+    background:var(--card);
+    border-radius:13px;
+    padding:17px;
+    box-shadow:var(--shadow);
+}
+
+.card small{
+    color:var(--muted);
+    font-weight:bold;
+}
+
+.card strong{
+    display:block;
+    margin-top:7px;
+    font-size:28px;
+    color:var(--purple);
+}
+
+.panel{
+    background:#fff;
+    padding:20px;
+    border-radius:14px;
+    box-shadow:var(--shadow);
+    margin-bottom:20px;
+}
+
+.panel h2{
+    margin-top:0;
+}
+
+.groups{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    margin-bottom:20px;
+}
+
+.group{
+    background:white;
+    padding:20px;
+    border-radius:13px;
+    box-shadow:var(--shadow);
+    cursor:pointer;
+    border-left:6px solid var(--purple);
+}
+
+.group:nth-child(1){border-color:#b83b3b}
+.group:nth-child(2){border-color:#315f91}
+.group:nth-child(3){border-color:#36734b}
+.group:nth-child(4){border-color:#b96f20}
+
+.group h3{
+    margin:0 0 7px;
+}
+
+.group p{
+    margin:0;
+    color:var(--muted);
+}
+
+.tabs{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.table-wrap{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:11px;
+    border-bottom:1px solid #eee6d7;
+    text-align:left;
+}
+
+th{
+    background:#f5f0e5;
+    color:#626b78;
+    font-size:12px;
+    text-transform:uppercase;
+}
+
+.student-name{
+    color:#315f91;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.student-name:hover{
+    text-decoration:underline;
+}
+
+.good{
+    color:var(--green);
+    font-weight:bold;
+}
+
+.bad{
+    color:var(--red);
+    font-weight:bold;
+}
+
+.medium{
+    color:var(--orange);
+    font-weight:bold;
+}
+
+.badge{
+    display:inline-block;
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.excellent{
+    background:var(--green-bg);
+    color:var(--green);
+}
+
+.good-badge{
+    background:var(--blue-bg);
+    color:var(--blue);
+}
+
+.fair{
+    background:var(--orange-bg);
+    color:var(--orange);
+}
+
+.average{
+    background:#fff0dc;
+    color:#9b6415;
+}
+
+.weak{
+    background:var(--red-bg);
+    color:var(--red);
+}
+
+.notice{
+    padding:12px;
+    border-radius:9px;
+    background:var(--blue-bg);
+    color:var(--blue);
+    margin-bottom:15px;
+}
+
+.warning{
+    background:var(--yellow-bg);
+    color:#806018;
+}
+
+.danger{
+    background:var(--red-bg);
+    color:var(--red);
+}
+
+.success{
+    background:var(--green-bg);
+    color:var(--green);
+}
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(30,35,45,.6);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    z-index:100;
+}
+
+.modal-box{
+    width:700px;
+    max-width:100%;
+    max-height:92vh;
+    overflow:auto;
+    background:#fff;
+    border-radius:15px;
+    padding:23px;
+    box-shadow:0 10px 40px rgba(0,0,0,.2);
+}
+
+.modal-box h2{
+    margin-top:0;
+}
+
+label{
+    display:block;
+    margin:13px 0 6px;
+    font-weight:bold;
+    color:#5d6572;
+}
+
+.modal-actions{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.modal-actions button{
+    flex:1;
+}
+
+.item{
+    padding:13px;
+    margin-top:10px;
+    border-radius:9px;
+}
+
+.item-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.violation{
+    background:var(--red-bg);
+    border-left:4px solid var(--red);
+}
+
+.deed{
+    background:var(--green-bg);
+    border-left:4px solid var(--green);
+}
+
+.pending{
+    background:var(--yellow-bg);
+    border-left:4px solid #c79727;
+}
+
+.delete-pending{
+    background:#f0eafa;
+    border-left:4px solid var(--purple);
+}
+
+.login-page{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.login-box{
+    width:420px;
+    max-width:100%;
+    background:#fff;
+    border-radius:16px;
+    padding:30px;
+    box-shadow:var(--shadow);
+}
+
+.login-box h1{
+    text-align:center;
+    margin:0 0 8px;
+    color:var(--purple);
+}
+
+.login-box p{
+    text-align:center;
+    color:var(--muted);
+}
+
+.login-error{
+    color:var(--red);
+    text-align:center;
+    margin-top:12px;
+    font-weight:bold;
+}
+
+.summary-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+.summary{
+    background:#f7f3e8;
+    border-radius:10px;
+    padding:14px;
+}
+
+.summary small{
+    color:var(--muted);
+}
+
+.summary strong{
+    display:block;
+    font-size:23px;
+    margin-top:5px;
+    color:var(--purple);
+}
+
+.week-list{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:8px;
+}
+
+.week-btn{
+    background:#eee9dd;
+}
+
+.week-btn.active{
+    background:var(--purple);
+    color:#fff;
+}
+
+.notification{
+    padding:13px;
+    border-radius:10px;
+    margin-bottom:10px;
+    background:#f6f3ec;
+    border-left:4px solid var(--purple);
+}
+
+.notification strong{
+    color:var(--purple);
+}
+
+.login-info{
+    margin-top:20px;
+    background:#f4f0e7;
+    padding:13px;
+    border-radius:9px;
+    font-size:13px;
+}
+
+.login-info b{
+    color:var(--purple);
+}
+
+@media(max-width:900px){
+    .cards{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .groups{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .summary-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+    .container{
+        padding:12px;
+    }
+
+    .cards,
+    .groups{
+        grid-template-columns:1fr;
+    }
+
+    .summary-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .week-list{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    header{
+        padding:12px;
+    }
+
+    header h2{
+        font-size:17px;
+    }
+
+    .modal-box{
+        padding:17px;
+    }
+}
+
+/* ===== KHÔNG ẨN NÚT ===== */
+button, .btn-purple, .btn-red, .btn-green, .btn-blue, .btn-orange, .btn-yellow, .btn-gray {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+.tabs button, .modal-actions button, td button {
+    display: inline-block !important;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= LOGIN ================= -->
+
+<div id="loginPage" class="login-page">
+
+<div class="login-box">
+
+<h1>Quản lý học sinh</h1>
+
+<p>Hệ thống thi đua 4 tổ - 35 tuần</p>
+
+<label>Tài khoản</label>
+<input id="username" placeholder="Nhập tài khoản">
+
+<label>Mật khẩu</label>
+<input id="password" type="password" placeholder="Nhập mật khẩu">
+
+<button
+id="loginButton"
+class="btn-purple"
+style="width:100%;margin-top:18px"
+onclick="login()"
+disabled>
+Đang kết nối dữ liệu...
+</button>
+
+<div id="loginError" class="login-error"></div>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- ================= THIẾT LẬP TÀI KHOẢN LẦN ĐẦU ================= -->
+
+<div id="accountSetup" class="login-page hidden">
+<div class="login-box">
+
+<h1>Thiết lập tài khoản</h1>
+<p>Đây là lần đầu sử dụng. Giáo viên hãy đặt mật khẩu cho các tài khoản.</p>
+
+<label>Mật khẩu Giáo viên</label>
+<input id="setupTeacherPassword" type="password" placeholder="Mật khẩu giáo viên">
+
+<label>Mật khẩu Lớp trưởng</label>
+<input id="setupClassLeaderPassword" type="password" placeholder="Mật khẩu lớp trưởng">
+
+<label>Mật khẩu Tổ trưởng tổ 1</label>
+<input id="setupTo1Password" type="password" placeholder="Mật khẩu tổ 1">
+
+<label>Mật khẩu Tổ trưởng tổ 2</label>
+<input id="setupTo2Password" type="password" placeholder="Mật khẩu tổ 2">
+
+<label>Mật khẩu Tổ trưởng tổ 3</label>
+<input id="setupTo3Password" type="password" placeholder="Mật khẩu tổ 3">
+
+<label>Mật khẩu Tổ trưởng tổ 4</label>
+<input id="setupTo4Password" type="password" placeholder="Mật khẩu tổ 4">
+
+<button class="btn-purple" style="width:100%;margin-top:18px" onclick="initializeAccounts()">
+Lưu tài khoản
+</button>
+
+<div id="setupError" class="login-error"></div>
+
+</div>
+</div>
+
+<!-- ================= APP ================= -->
+
+<div id="app" class="hidden">
+
+<header id="mainHeader">
+
+<h2 id="headerTitle">Quản lý học sinh</h2>
+
+<button class="btn-gray" onclick="logout()">
+Đăng xuất
+</button>
+
+</header>
+
+<div class="container">
+
+<!-- DASHBOARD -->
+
+<div class="cards">
+
+<div class="card">
+<small>Tuần hiện tại</small>
+<strong id="currentWeek">1</strong>
+</div>
+
+<div class="card">
+<small>Tổng học sinh</small>
+<strong id="totalStudents">0</strong>
+</div>
+
+<div class="card">
+<small>Có mặt</small>
+<strong id="presentStudents">0</strong>
+</div>
+
+<div class="card">
+<small>Vắng</small>
+<strong id="absentStudents">0</strong>
+</div>
+
+<div class="card">
+<small>Điểm trung bình</small>
+<strong id="averageScore">0</strong>
+</div>
+
+</div>
+
+
+<!-- THÔNG BÁO -->
+
+<div id="notificationPanel" class="panel hidden">
+
+<h2>🔔 Thông báo</h2>
+
+<div id="notificationContent"></div>
+
+</div>
+
+
+<!-- CÀI ĐẶT GV -->
+
+<div id="teacherSettings" class="panel hidden">
+
+<h2>⚙️ Cài đặt năm học</h2>
+
+<p>
+Tuần 1 được tính từ ngày bắt đầu năm học.
+Mỗi 7 ngày tăng một tuần.
+</p>
+
+<label>Ngày bắt đầu năm học</label>
+
+<input type="date" id="schoolStartDate">
+
+<button
+class="btn-purple"
+style="margin-top:12px"
+onclick="saveSchoolStart()">
+Lưu ngày bắt đầu
+</button>
+
+<hr style="margin:20px 0">
+<h2>🔐 Quản lý mật khẩu</h2>
+<p>Chỉ giáo viên mới nhìn thấy mục này. Có thể đổi mật khẩu lớp trưởng và 4 tổ trưởng.</p>
+<div id="passwordSettings"></div>
+
+<hr style="margin:20px 0">
+<h2>👥 Quản lý cán bộ lớp</h2>
+<p>Giáo viên chọn học sinh làm Lớp trưởng và Tổ trưởng. Tài khoản đăng nhập tương ứng vẫn giữ nguyên.</p>
+<div id="classOfficerSettings"></div>
+
+</div>
+
+
+<!-- 4 TỔ -->
+
+<div id="groups" class="groups">
+
+<div class="group" onclick="selectGroup(1)">
+<h3>🔴 Tổ 1</h3>
+<p id="count1">0 học sinh</p>
+</div>
+
+<div class="group" onclick="selectGroup(2)">
+<h3>🔵 Tổ 2</h3>
+<p id="count2">0 học sinh</p>
+</div>
+
+<div class="group" onclick="selectGroup(3)">
+<h3>🟢 Tổ 3</h3>
+<p id="count3">0 học sinh</p>
+</div>
+
+<div class="group" onclick="selectGroup(4)">
+<h3>🟠 Tổ 4</h3>
+<p id="count4">0 học sinh</p>
+</div>
+
+</div>
+
+
+<!-- CHỨC NĂNG GV -->
+
+<div id="teacherFunctions" class="panel hidden">
+
+<h2>👨‍🏫 Chức năng giáo viên</h2>
+
+<div class="tabs">
+
+<button class="btn-green" onclick="openAddStudent()">
++ Thêm học sinh
+</button>
+
+<button class="btn-purple" onclick="openWeeklyRanking()">
+🏆 Xếp loại tuần
+</button>
+
+<button class="btn-orange" onclick="openHistory()">
+📚 Lịch sử tuần
+</button>
+
+<button class="btn-yellow" onclick="openPendingApprovals()">
+⏳ Duyệt đề xuất
+</button>
+
+</div>
+
+</div>
+
+
+<!-- CHỨC NĂNG LỚP TRƯỞNG -->
+
+<div id="classLeaderFunctions" class="panel hidden">
+
+<h2>👑 Chức năng lớp trưởng</h2>
+
+<div class="notice">
+Lớp trưởng chỉ được xem dữ liệu và gửi đề xuất.
+Không được tự ý cộng hoặc trừ điểm.
+</div>
+
+<div class="tabs">
+
+<button class="btn-blue" onclick="openClassLeaderProposal()">
++ Ghi nhận vi phạm / việc tốt
+</button>
+
+<button class="btn-yellow" onclick="openClassLeaderApprovals()">
+⏳ Duyệt đề xuất
+</button>
+
+<button class="btn-purple" onclick="openDeleteRequests()">
+🗑 Duyệt xóa
+</button>
+
+</div>
+
+</div>
+
+
+<!-- DANH SÁCH HỌC SINH -->
+
+<div class="panel">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+flex-wrap:wrap">
+
+<h2 id="listTitle">Danh sách học sinh</h2>
+
+<button
+id="addStudentButton"
+class="btn-green hidden"
+onclick="openAddStudent()">
++ Thêm học sinh
+</button>
+
+</div>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>STT</th>
+<th>Họ tên</th>
+<th>Tổ</th>
+<th>Điểm đầu tuần</th>
+<th>Điểm hiện tại</th>
+<th>⭐ Sao</th>
+<th>Xếp loại</th>
+<th id="teacherActionHeader" class="hidden">
+Thao tác
+</th>
+
+</tr>
+
+</thead>
+
+<tbody id="studentTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- ================= STUDENT MODAL ================= -->
+
+<div id="studentModal" class="modal">
+
+<div class="modal-box">
+
+<h2 id="studentModalTitle"></h2>
+
+<div class="summary-grid">
+
+<div class="summary">
+<small>Điểm đầu tuần</small>
+<strong id="studentInitial">100</strong>
+</div>
+
+<div class="summary">
+<small>Điểm hiện tại</small>
+<strong id="studentCurrent">100</strong>
+</div>
+
+<div class="summary">
+<small>Vi phạm</small>
+<strong id="studentViolationCount">0</strong>
+</div>
+
+<div class="summary">
+<small>Việc tốt</small>
+<strong id="studentGoodCount">0</strong>
+</div>
+
+<div class="summary" style="border:2px solid #f0c84b;background:#fffaf0">
+<small>⭐ Số sao</small>
+<strong id="studentStars">0</strong>
+</div>
+
+</div>
+
+<h3 style="margin-top:25px">🎁 Dùng sao đổi quà</h3>
+<div id="rewardList"></div>
+
+<h3>📕 Vi phạm</h3>
+
+<div id="violationList"></div>
+
+<div id="violationButtons"></div>
+
+<h3 style="margin-top:25px">
+🌟 Việc tốt
+</h3>
+
+<div id="goodList"></div>
+
+<div id="goodButtons"></div>
+
+<div class="modal-actions">
+
+<button class="btn-gray"
+onclick="closeModal('studentModal')">
+Đóng
+</button>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- ================= ADD STUDENT ================= -->
+
+<div id="addStudentModal" class="modal">
+
+<div class="modal-box">
+
+<h2>Thêm học sinh</h2>
+
+<label>Họ tên</label>
+
+<input
+id="newStudentName"
+placeholder="Nguyễn Văn A">
+
+<label>Tổ</label>
+
+<select id="newStudentGroup">
+
+<option value="1">Tổ 1</option>
+<option value="2">Tổ 2</option>
+<option value="3">Tổ 3</option>
+<option value="4">Tổ 4</option>
+
+</select>
+
+<div class="modal-actions">
+
+<button class="btn-green" onclick="addStudent()">
+Thêm
+</button>
+
+<button class="btn-gray"
+onclick="closeModal('addStudentModal')">
+Hủy
+</button>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- ================= RECORD ================= -->
+
+<div id="recordModal" class="modal">
+
+<div class="modal-box">
+
+<h2 id="recordTitle">
+Thêm vi phạm / việc tốt
+</h2>
+
+<p id="recordStudent"></p>
+
+<label>Loại</label>
+
+<select id="recordKind" onchange="updateRecordTypes()">
+
+<option value="violation">Vi phạm</option>
+<option value="good">Việc tốt</option>
+
+</select>
+
+<label>Nội dung</label>
+
+<select id="recordType"></select>
+
+<label>Ngày ghi nhận</label>
+
+<input type="date" id="recordDate">
+
+<label>Ghi chú</label>
+
+<textarea id="recordNote"></textarea>
+
+<div id="recordApprovalNotice"
+class="notice">
+Đây là đề xuất của lớp trưởng.
+Sau khi gửi, lớp trưởng và giáo viên phải duyệt.
+Nếu quá 48 giờ chưa đủ duyệt, đề xuất sẽ tự mất.
+</div>
+
+<div class="modal-actions">
+
+<button class="btn-blue" onclick="submitRecord()">
+Gửi
+</button>
+
+<button class="btn-gray"
+onclick="closeModal('recordModal')">
+Hủy
+</button>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- ================= DELETE REQUEST ================= -->
+
+<div id="deleteRequestModal" class="modal">
+
+<div class="modal-box">
+
+<h2>Yêu cầu xóa</h2>
+
+<p id="deleteRequestText"></p>
+
+<div class="notice">
+Xóa vi phạm/việc tốt sẽ không thực hiện ngay.
+Lớp trưởng phải duyệt.
+Nếu là vi phạm, sau khi duyệt điểm sẽ được hoàn lại cho học sinh.
+</div>
+
+<div class="modal-actions">
+
+<button class="btn-purple"
+onclick="submitDeleteRequest()">
+Gửi yêu cầu
+</button>
+
+<button class="btn-gray"
+onclick="closeModal('deleteRequestModal')">
+Hủy
+</button>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- ================= REPORT ================= -->
+
+<div id="reportModal" class="modal">
+
+<div class="modal-box">
+
+<h2>🚨 Báo cáo chấm sai</h2>
+
+<p id="reportInfo"></p>
+
+<label>Lý do báo cáo</label>
+
+<textarea
+id="reportReason"
+placeholder="Ví dụ: Em không vi phạm lỗi này..."></textarea>
+
+<div class="modal-actions">
+
+<button class="btn-red" onclick="submitReport()">
+Gửi báo cáo
+</button>
+
+<button class="btn-gray"
+onclick="closeModal('reportModal')">
+Hủy
+</button>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- ================= APPROVAL ================= -->
+
+<div id="approvalModal" class="modal">
+
+<div class="modal-box">
+
+<h2 id="approvalTitle">
+Duyệt đề xuất
+</h2>
+
+<div id="approvalContent"></div>
+
+<div class="modal-actions">
+
+<button class="btn-gray"
+onclick="closeModal('approvalModal')">
+Đóng
+</button>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- ================= HISTORY ================= -->
+
+<div id="historyModal" class="modal">
+
+<div class="modal-box">
+
+<h2>📚 Lịch sử xếp loại</h2>
+
+<p>
+Có thể xem kết quả từ tuần 1 đến tuần hiện tại.
+</p>
+
+<div id="weekList" class="week-list"></div>
+
+<hr>
+
+<div id="historyContent"></div>
+
+<div class="modal-actions">
+
+<button class="btn-gray"
+onclick="closeModal('historyModal')">
+Đóng
+</button>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- ================= RANKING ================= -->
+
+<div id="rankingModal" class="modal">
+
+<div class="modal-box">
+
+<h2>🏆 Xếp loại tuần</h2>
+
+<label>Chọn tuần</label>
+
+<select id="rankingWeek"
+onchange="renderRanking(Number(this.value))">
+</select>
+
+<div id="rankingContent"></div>
+
+<div class="modal-actions">
+
+<button class="btn-gray"
+onclick="closeModal('rankingModal')">
+Đóng
+</button>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- Firebase / Firestore: dữ liệu dùng chung -->
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+
+<script>
+
+/* =========================================================
+   CẤU HÌNH
+========================================================= */
+
+const MAX_WEEKS = 35;
+
+const KEY = "quan_ly_hoc_sinh_v5";
+
+let db = null;
+let currentUser = null;
+let selectedStudentId = null;
+let selectedRecordId = null;
+let selectedGroup = 0;
+
+
+/* Tài khoản được lưu trong Firestore. */
+
+
+/* =========================================================
+   DỮ LIỆU MẶC ĐỊNH
+========================================================= */
+
+function todayISO(){
+
+    const d = new Date();
+
+    const y = d.getFullYear();
+    const m = String(d.getMonth()+1).padStart(2,"0");
+    const day = String(d.getDate()).padStart(2,"0");
+
+    return `${y}-${m}-${day}`;
+}
+
+
+function defaultDB(){
+
+    return {
+
+        settings:{
+            startDate:todayISO()
+        },
+
+        accounts:null,
+
+        students:[
+
+            {
+                id:1,
+                name:"Nguyễn Văn An",
+                group:1,
+                present:true,
+                initialScore:100,
+                stars:0
+            },
+
+            {
+                id:2,
+                name:"Trần Văn Bình",
+                group:1,
+                present:true,
+                initialScore:100,
+                stars:0
+            },
+
+            {
+                id:3,
+                name:"Lê Văn Cường",
+                group:2,
+                present:true,
+                initialScore:100,
+                stars:0
+            },
+
+            {
+                id:4,
+                name:"Phạm Văn Dũng",
+                group:2,
+                present:true,
+                initialScore:100,
+                stars:0
+            }
+
+        ],
+
+        records:[],
+
+        rewards:[
+            {id:1,name:"Đổi chỗ 1 ngày",cost:20},
+            {id:2,name:"Miễn bài tập",cost:65},
+            {id:3,name:"Gỡ điểm miệng",cost:15}
+        ],
+
+        rewardHistory:[],
+
+        proposals:[],
+
+        deleteRequests:[],
+
+        reports:[],
+
+        history:{}
+
+    };
+
+}
+
+
+/* =========================================================
+   FIREBASE / FIRESTORE - DỮ LIỆU DÙNG CHUNG
+========================================================= */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCkp7LXHcCANFa24VKPuhYmM3jYOTb3njc",
+    authDomain: "quan-ly-hoc-f7ee1.firebaseapp.com",
+    projectId: "quan-ly-hoc-f7ee1",
+    storageBucket: "quan-ly-hoc-f7ee1.firebasestorage.app",
+    messagingSenderId: "771277515026",
+    appId: "1:771277515026:web:14250a294285039426abcb"
+};
+
+let firebaseReady = false;
+let dbListenerStarted = false;
+let applyingRemoteData = false;
+
+function showFirebaseError(message){
+    console.error(message);
+    const box = document.getElementById("loginError");
+    if(box) box.innerText = message;
+}
+
+async function initFirebase(){
+    try{
+        if(
+            firebaseConfig.apiKey.startsWith("DAN_") ||
+            firebaseConfig.projectId === "TEN_PROJECT"
+        ){
+            showFirebaseError(
+                "Chưa cấu hình Firebase. Hãy điền firebaseConfig trong code."
+            );
+            return false;
+        }
+
+        firebase.initializeApp(firebaseConfig);
+        await firebase.auth().signInAnonymously();
+
+        firebaseReady = true;
+        return true;
+
+    }catch(error){
+        console.error("Firebase error:", error);
+        const code = error && error.code ? error.code : "unknown";
+        const message = error && error.message ? error.message : String(error);
+        showFirebaseError(
+            "❌ Lỗi Firebase\n\nMã lỗi: " + code + "\nChi tiết: " + message + "\n\nKiểm tra Authentication → Anonymous và Firestore Rules."
+        );
+        return false;
+    }
+}
+
+async function loadDB(){
+
+    const ok = await initFirebase();
+
+    if(!ok){
+        /* Chạy thử offline nếu chưa cấu hình Firebase */
+        try{
+            const raw = localStorage.getItem(KEY);
+
+            if(raw){
+                db = JSON.parse(raw);
+            }else{
+                db = defaultDB();
+                localStorage.setItem(
+                    KEY,
+                    JSON.stringify(db)
+                );
+            }
+        }catch(e){
+            db = defaultDB();
+        }
+
+        return;
+    }
+
+    const docRef =
+        firebase.firestore()
+            .collection("classData")
+            .doc("main");
+
+    let snap;
+    try{
+        snap = await docRef.get();
+    }catch(error){
+        console.error("Firestore read error:", error);
+        const code = error && error.code ? error.code : "unknown";
+        const message = error && error.message ? error.message : String(error);
+        showFirebaseError(
+            "❌ Đã đăng nhập Firebase nhưng không đọc được Firestore.\n\nMã lỗi: " + code + "\nChi tiết: " + message + "\n\nDocument: classData/main\n\nNếu là permission-denied, hãy kiểm tra Firestore Rules."
+        );
+        return;
+    }
+
+    if(snap.exists){
+        db = snap.data();
+    }else{
+        db = defaultDB();
+        try{
+            await docRef.set(db);
+        }catch(error){
+            console.error("Firestore write error:", error);
+            const code = error && error.code ? error.code : "unknown";
+            const message = error && error.message ? error.message : String(error);
+            showFirebaseError(
+                "❌ Không thể tạo dữ liệu Firestore.\n\nMã lỗi: " + code + "\nChi tiết: " + message + "\n\nDocument: classData/main\n\nNếu là permission-denied, hãy kiểm tra Firestore Rules."
+            );
+            return;
+        }
+    }
+
+    /* Đồng bộ tự động giữa tất cả thiết bị */
+    if(!dbListenerStarted){
+
+        dbListenerStarted = true;
+
+        docRef.onSnapshot(snapshot => {
+
+            if(!snapshot.exists || applyingRemoteData)
+                return;
+
+            const remote = snapshot.data();
+
+            if(remote){
+                db = remote;
+
+                if(currentUser){
+                    render();
+
+                    if(selectedStudentId){
+                        const student =
+                            getStudent(selectedStudentId);
+
+                        if(student)
+                            openStudent(selectedStudentId);
+                    }
+                }
+            }
+        });
+    }
+}
+
+async function saveDB(){
+
+    if(!db) return;
+
+    if(!firebaseReady){
+        try{
+            localStorage.setItem(
+                KEY,
+                JSON.stringify(db)
+            );
+        }catch(e){}
+        return true;
+    }
+
+    try{
+
+        applyingRemoteData = true;
+
+        await firebase.firestore()
+            .collection("classData")
+            .doc("main")
+            .set(db);
+        return true;
+
+    }catch(error){
+
+        console.error(
+            "Lỗi lưu dữ liệu Firebase:",
+            error
+        );
+
+        alert(
+            "Không thể lưu dữ liệu lên Internet."
+        );
+        return false;
+
+    }finally{
+
+        setTimeout(
+            () => applyingRemoteData = false,
+            300
+        );
+
+    }
+}
+
+/* =========================================================
+   NGÀY / TUẦN
+========================================================= */
+
+function parseDate(date){
+
+    const p = date.split("-");
+
+    return new Date(
+        Number(p[0]),
+        Number(p[1])-1,
+        Number(p[2])
+    );
+
+}
+
+
+function formatDate(date){
+
+    if(!date) return "";
+
+    const p = date.split("-");
+
+    if(p.length !== 3)
+        return date;
+
+    return `${p[2]}/${p[1]}/${p[0]}`;
+
+}
+
+
+function getCurrentWeek(){
+
+    const start =
+        parseDate(db.settings.startDate);
+
+    const today =
+        parseDate(todayISO());
+
+    const diff =
+        Math.floor(
+            (today-start)/86400000
+        );
+
+    if(diff < 0)
+        return 1;
+
+    return Math.min(
+        MAX_WEEKS,
+        Math.floor(diff/7)+1
+    );
+
+}
+
+
+function getWeekFromDate(date){
+
+    const start =
+        parseDate(db.settings.startDate);
+
+    const d =
+        parseDate(date);
+
+    const diff =
+        Math.floor(
+            (d-start)/86400000
+        );
+
+    if(diff < 0)
+        return 1;
+
+    return Math.min(
+        MAX_WEEKS,
+        Math.floor(diff/7)+1
+    );
+
+}
+
+
+/* =========================================================
+   XẾP LOẠI
+========================================================= */
+
+function ranking(score){
+
+    if(score >= 90)
+        return "Xuất sắc";
+
+    if(score >= 80)
+        return "Tốt";
+
+    if(score >= 65)
+        return "Khá";
+
+    if(score >= 50)
+        return "Trung bình";
+
+    return "Yếu";
+
+}
+
+
+function badge(score){
+
+    const r = ranking(score);
+
+    let cls = "weak";
+
+    if(r === "Xuất sắc")
+        cls = "excellent";
+
+    else if(r === "Tốt")
+        cls = "good-badge";
+
+    else if(r === "Khá")
+        cls = "fair";
+
+    else if(r === "Trung bình")
+        cls = "average";
+
+    return `
+        <span class="badge ${cls}">
+            ${r}
+        </span>
+    `;
+
+}
+
+
+/* =========================================================
+   ESCAPE HTML
+========================================================= */
+
+function esc(value){
+
+    return String(value ?? "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+
+/* =========================================================
+   TÌM HỌC SINH
+========================================================= */
+
+function getStudent(id){
+
+    return db.students.find(
+        s => s.id === Number(id)
+    );
+
+}
+
+
+/* =========================================================
+   ĐIỂM HIỆN TẠI
+========================================================= */
+
+function getApprovedRecords(studentId){
+
+    return db.records.filter(
+        r =>
+            r.studentId === Number(studentId) &&
+            r.status === "approved"
+    );
+
+}
+
+
+function getStudentScore(student){
+
+    let score =
+        Number(student.initialScore || 100);
+
+    const records =
+        getApprovedRecords(student.id);
+
+    records.forEach(r=>{
+
+        if(r.kind === "violation")
+            score -= Number(r.points);
+
+        if(r.kind === "good")
+            score += Number(r.points);
+
+    });
+
+    return Math.max(
+        0,
+        Math.min(100,score)
+    );
+
+}
+
+
+function getInitialWeekScore(student){
+
+    const week =
+        getCurrentWeek();
+
+    let score =
+        Number(student.initialScore || 100);
+
+    const records =
+        getApprovedRecords(student.id);
+
+    records
+        .filter(r => r.week === week)
+        .forEach(r=>{
+
+            if(r.kind === "violation")
+                score -= Number(r.points);
+
+            else
+                score += Number(r.points);
+
+        });
+
+    return Math.max(
+        0,
+        Math.min(100,score)
+    );
+
+}
+
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+async function login(){
+
+    if(!db || !db.accounts){
+        showAccountSetup();
+        return;
+    }
+
+    const username =
+        document.getElementById("username")
+            .value.trim();
+
+    const password =
+        document.getElementById("password")
+            .value;
+
+    const acc = db.accounts[username];
+
+    if(!acc || acc.password !== password){
+        document.getElementById(
+            "loginError"
+        ).innerText =
+            "Sai tài khoản hoặc mật khẩu.";
+        return;
+    }
+
+    currentUser = {
+        username,
+        ...acc
+    };
+
+    document.getElementById(
+        "loginError"
+    ).innerText = "";
+
+    document.getElementById(
+        "loginPage"
+    ).classList.add("hidden");
+
+    document.getElementById(
+        "app"
+    ).classList.remove("hidden");
+
+    setupInterface();
+
+}
+
+function logout(){
+
+    currentUser = null;
+
+    document.getElementById(
+        "app"
+    ).classList.add("hidden");
+
+    document.getElementById(
+        "loginPage"
+    ).classList.remove("hidden");
+
+    document.getElementById(
+        "username"
+    ).value = "";
+
+    document.getElementById(
+        "password"
+    ).value = "";
+
+}
+
+
+/* =========================================================
+   QUẢN LÝ MẬT KHẨU
+========================================================= */
+
+function showAccountSetup(){
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("accountSetup").classList.remove("hidden");
+}
+
+async function initializeAccounts(){
+
+    const passwords = {
+        giaovien: document.getElementById("setupTeacherPassword").value.trim(),
+        loptruong: document.getElementById("setupClassLeaderPassword").value.trim(),
+        to1: document.getElementById("setupTo1Password").value.trim(),
+        to2: document.getElementById("setupTo2Password").value.trim(),
+        to3: document.getElementById("setupTo3Password").value.trim(),
+        to4: document.getElementById("setupTo4Password").value.trim()
+    };
+
+    if(Object.values(passwords).some(p => p.length < 4)){
+        document.getElementById("setupError").innerText =
+            "Mỗi mật khẩu phải có ít nhất 4 ký tự.";
+        return;
+    }
+
+    db.accounts = {
+        giaovien:{password:passwords.giaovien,role:"teacher",group:0,name:"Giáo viên"},
+        loptruong:{password:passwords.loptruong,role:"classLeader",group:0,name:"Lớp trưởng"},
+        to1:{password:passwords.to1,role:"leader",group:1,name:"Tổ trưởng tổ 1"},
+        to2:{password:passwords.to2,role:"leader",group:2,name:"Tổ trưởng tổ 2"},
+        to3:{password:passwords.to3,role:"leader",group:3,name:"Tổ trưởng tổ 3"},
+        to4:{password:passwords.to4,role:"leader",group:4,name:"Tổ trưởng tổ 4"}
+    };
+
+    await saveDB();
+
+    document.getElementById("accountSetup").classList.add("hidden");
+    document.getElementById("loginPage").classList.remove("hidden");
+    document.getElementById("loginError").innerText =
+        "Đã tạo tài khoản. Giáo viên có thể đăng nhập.";
+}
+
+function renderPasswordSettings(){
+
+    if(currentUser?.role !== "teacher") return;
+
+    const box = document.getElementById("passwordSettings");
+    if(!box || !db.accounts) return;
+
+    const labels = {
+        giaovien:"Giáo viên",
+        loptruong:"Lớp trưởng",
+        to1:"Tổ trưởng tổ 1",
+        to2:"Tổ trưởng tổ 2",
+        to3:"Tổ trưởng tổ 3",
+        to4:"Tổ trưởng tổ 4"
+    };
+
+    box.innerHTML = Object.keys(labels).map(username => `
+        <div style="margin-bottom:12px">
+            <label>${labels[username]} (${username})</label>
+            <input id="newPassword_${username}" type="password" placeholder="Mật khẩu mới">
+        </div>
+    `).join("") + `
+        <button class="btn-purple" onclick="changeAccountPasswords()">
+            Lưu mật khẩu
+        </button>
+        <div id="passwordSaveMessage" class="login-error"></div>
+    `;
+}
+
+function renderClassOfficerSettings(){
+
+    if(currentUser?.role !== "teacher") return;
+
+    const box = document.getElementById("classOfficerSettings");
+    if(!box || !db.accounts || !db.students) return;
+
+    const studentOptions = (selectedId) =>
+        `<option value="">-- Chưa phân công --</option>` +
+        db.students.map(s =>
+            `<option value="${s.id}" ${Number(s.id) === Number(selectedId) ? "selected" : ""}>${escapeHtml(s.name)} (Tổ ${s.group})</option>`
+        ).join("");
+
+    const roles = [
+        ["loptruong", "👑 Lớp trưởng"],
+        ["to1", "🔴 Tổ trưởng tổ 1"],
+        ["to2", "🔵 Tổ trưởng tổ 2"],
+        ["to3", "🟢 Tổ trưởng tổ 3"],
+        ["to4", "🟠 Tổ trưởng tổ 4"]
+    ];
+
+    box.innerHTML = roles.map(([username,label]) => {
+        const acc = db.accounts[username] || {};
+        return `
+        <div style="padding:14px;margin:10px 0;border:1px solid #ddd;border-radius:12px;background:#fff">
+            <strong>${label}</strong>
+            <div style="margin-top:8px">
+                <label>Học sinh giữ chức vụ</label>
+                <select id="officerStudent_${username}" style="width:100%;padding:9px">
+                    ${studentOptions(acc.studentId)}
+                </select>
+            </div>
+            <div style="margin-top:8px">
+                <label>Tên hiển thị</label>
+                <input id="officerName_${username}" value="${escapeHtml(acc.name || label.replace(/^[^ ]+ /,'').trim())}" placeholder="Tên cán bộ lớp" style="width:100%;padding:9px">
+            </div>
+            <div style="margin-top:8px;font-size:13px;color:#777">Tài khoản: <b>${username}</b></div>
+        </div>`;
+    }).join("") + `
+        <button class="btn-blue" style="display:inline-block!important;opacity:1!important;visibility:visible!important" onclick="saveClassOfficers()">💾 Lưu phân công cán bộ lớp</button>
+        <div id="officerSaveMessage" class="login-error"></div>`;
+}
+
+async function saveClassOfficers(){
+
+    if(currentUser?.role !== "teacher") return;
+    if(!db.accounts) db.accounts = {};
+
+    const roles = ["loptruong","to1","to2","to3","to4"];
+
+    for(const username of roles){
+        if(!db.accounts[username]){
+            const group = username === "loptruong" ? 0 : Number(username.replace("to",""));
+            db.accounts[username] = {
+                password:"1234",
+                role: username === "loptruong" ? "classLeader" : "leader",
+                group,
+                name: username === "loptruong" ? "Lớp trưởng" : `Tổ trưởng tổ ${group}`
+            };
+        }
+
+        const select = document.getElementById("officerStudent_" + username);
+        const nameInput = document.getElementById("officerName_" + username);
+        db.accounts[username].studentId = select && select.value ? Number(select.value) : null;
+        if(nameInput && nameInput.value.trim()) db.accounts[username].name = nameInput.value.trim();
+    }
+
+    await saveDB();
+    renderPasswordSettings();
+    renderClassOfficerSettings();
+    render();
+
+    const msg=document.getElementById("officerSaveMessage");
+    if(msg) msg.innerText="Đã lưu phân công cán bộ lớp và đồng bộ Firestore.";
+}
+
+function escapeHtml(value){
+    return String(value ?? "").replace(/[&<>\"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'\"':"&quot;", "'":"&#39;"}[ch]));
+}
+
+async function changeAccountPasswords(){
+
+    if(currentUser?.role !== "teacher") return;
+
+    const ids = ["giaovien","loptruong","to1","to2","to3","to4"];
+    let changed = 0;
+
+    ids.forEach(username => {
+        const input = document.getElementById("newPassword_" + username);
+        if(!input) return;
+
+        const value = input.value.trim();
+        if(value){
+            if(value.length < 4){
+                throw new Error("Mật khẩu phải có ít nhất 4 ký tự.");
+            }
+            db.accounts[username].password = value;
+            changed++;
+            input.value = "";
+        }
+    });
+
+    if(!changed){
+        document.getElementById("passwordSaveMessage").innerText =
+            "Chưa có mật khẩu nào được thay đổi.";
+        return;
+    }
+
+    await saveDB();
+
+    document.getElementById("passwordSaveMessage").innerText =
+        "Đã cập nhật mật khẩu.";
+}
+
+/* =========================================================
+   GIAO DIỆN THEO QUYỀN
+========================================================= */
+
+function setupInterface(){
+
+    const header = document.getElementById("mainHeader");
+    const teacher = document.getElementById("teacherFunctions");
+    const classLeader = document.getElementById("classLeaderFunctions");
+    const settings = document.getElementById("teacherSettings");
+    const add = document.getElementById("addStudentButton");
+    const action = document.getElementById("teacherActionHeader");
+
+    /* Luôn reset toàn bộ khu vực trước khi cấp quyền.
+       Không dùng CSS để giả quyền: các hàm bên dưới vẫn tự kiểm tra role. */
+    teacher.classList.add("hidden");
+    classLeader.classList.add("hidden");
+    settings.classList.add("hidden");
+    add.classList.add("hidden");
+    action.classList.add("hidden");
+
+    if(currentUser.role === "teacher"){
+
+        header.style.background = "#5c4a8a";
+        document.getElementById("headerTitle").innerText = "👨‍🏫 Giáo viên";
+
+        teacher.classList.remove("hidden");
+        settings.classList.remove("hidden");
+        add.classList.remove("hidden");
+        action.classList.remove("hidden");
+        selectedGroup = 0;
+
+        renderPasswordSettings();
+        renderClassOfficerSettings();
+
+    } else if(currentUser.role === "classLeader"){
+
+        header.style.background = "#315f91";
+        document.getElementById("headerTitle").innerText = "👑 Lớp trưởng";
+
+        /* Chỉ lớp trưởng: không có chức năng GV */
+        classLeader.classList.remove("hidden");
+        selectedGroup = 0;
+
+    } else if(currentUser.role === "leader"){
+
+        const colors = {
+            1:"#8f2929",
+            2:"#315f91",
+            3:"#36734b",
+            4:"#b96f20"
+        };
+
+        header.style.background = colors[currentUser.group] || "#315f91";
+        document.getElementById("headerTitle").innerText =
+            `👥 Tổ trưởng tổ ${currentUser.group}`;
+
+        /* Tổ trưởng chỉ thấy phần danh sách của tổ mình.
+           Tuyệt đối không hiện teacherFunctions/classLeaderFunctions/settings. */
+        selectedGroup = currentUser.group;
+
+    } else {
+
+        header.style.background = "#777";
+        document.getElementById("headerTitle").innerText = "👤 Học sinh";
+        selectedGroup = currentUser.group || 0;
+    }
+
+    const schoolStart = document.getElementById("schoolStartDate");
+    if(schoolStart && db.settings)
+        schoolStart.value = db.settings.startDate || "";
+
+    cleanupExpiredProposals();
+    render();
+}
+
+
+/* =========================================================
+   CHỌN TỔ
+========================================================= */
+
+function selectGroup(group){
+
+    if(
+        currentUser.role === "leader" &&
+        currentUser.group !== group
+    ){
+
+        alert(
+            "Tổ trưởng chỉ được xem tổ của mình."
+        );
+
+        return;
+
+    }
+
+    selectedGroup = group;
+
+    render();
+
+}
+
+
+/* =========================================================
+   RENDER CHÍNH
+========================================================= */
+
+function render(){
+
+    ensureStarData();
+    cleanupExpiredProposals();
+
+    const week =
+        getCurrentWeek();
+
+    document.getElementById(
+        "currentWeek"
+    ).innerText = week;
+
+    let list =
+        db.students;
+
+    if(selectedGroup !== 0){
+
+        list =
+            db.students.filter(
+                s => s.group === selectedGroup
+            );
+
+    }
+
+    document.getElementById(
+        "totalStudents"
+    ).innerText = list.length;
+
+    document.getElementById(
+        "presentStudents"
+    ).innerText =
+        list.filter(
+            s => s.present
+        ).length;
+
+    document.getElementById(
+        "absentStudents"
+    ).innerText =
+        list.filter(
+            s => !s.present
+        ).length;
+
+    const avg =
+        list.length
+        ?
+        (
+            list.reduce(
+                (sum,s)=>
+                    sum + getStudentScore(s),
+                0
+            ) / list.length
+        ).toFixed(1)
+        :
+        "0";
+
+    document.getElementById(
+        "averageScore"
+    ).innerText = avg;
+
+    for(let g=1;g<=4;g++){
+
+        document.getElementById(
+            "count"+g
+        ).innerText =
+            db.students.filter(
+                s => s.group === g
+            ).length +
+            " học sinh";
+
+    }
+
+    renderTable(list);
+
+    renderNotifications();
+
+}
+
+
+/* =========================================================
+   BẢNG HỌC SINH
+========================================================= */
+
+function renderTable(list){
+
+    const tbody =
+        document.getElementById(
+            "studentTable"
+        );
+
+    tbody.innerHTML = "";
+
+    const teacher =
+        currentUser.role === "teacher";
+
+    list.forEach((student,index)=>{
+
+        const score =
+            getStudentScore(student);
+
+        const initial =
+            getInitialWeekScore(student);
+
+        const scoreClass =
+            score >= 80
+            ? "good"
+            : score >= 65
+            ? "medium"
+            : "bad";
+
+        const tr =
+            document.createElement("tr");
+
+        tr.innerHTML = `
+
+            <td>${index+1}</td>
+
+            <td>
+                <span
+                    class="student-name"
+                    onclick="openStudent(${student.id})">
+                    ${esc(student.name)}
+                </span>
+            </td>
+
+            <td>Tổ ${student.group}</td>
+
+            <td>${initial}</td>
+
+            <td>
+                <strong class="${scoreClass}">
+                    ${score}
+                </strong>
+            </td>
+
+            <td>⭐ ${Number(student.stars || 0)}</td>
+
+            <td>
+                ${badge(score)}
+            </td>
+
+            ${
+                teacher
+                ?
+                `
+                <td>
+                    <button type="button"
+                        class="btn-red delete-student-btn"
+                        style="padding:8px 12px !important;background:#d94b4b !important;color:#ffffff !important;opacity:1 !important;visibility:visible !important;display:inline-block !important;pointer-events:auto !important;cursor:pointer !important;position:relative;z-index:50"
+                        onclick="event.stopPropagation(); deleteStudent(${student.id})">
+                        🗑️ Xóa học sinh
+                    </button>
+                </td>
+                `
+                :
+                ""
+            }
+
+        `;
+
+        tbody.appendChild(tr);
+
+    });
+
+}
+
+
+/* =========================================================
+   HỌC SINH
+========================================================= */
+
+function openStudent(id){
+
+    const student =
+        getStudent(id);
+
+    if(!student)
+        return;
+
+    if(
+        currentUser.role === "leader" &&
+        currentUser.group !== student.group
+    ){
+
+        alert(
+            "Bạn không có quyền xem học sinh này."
+        );
+
+        return;
+
+    }
+
+    selectedStudentId =
+        student.id;
+
+    const score =
+        getStudentScore(student);
+
+    document.getElementById(
+        "studentModalTitle"
+    ).innerText =
+        `${student.name} - Tổ ${student.group}`;
+
+    document.getElementById(
+        "studentInitial"
+    ).innerText =
+        getInitialWeekScore(student);
+
+    document.getElementById(
+        "studentCurrent"
+    ).innerText =
+        score;
+
+    const approved =
+        getApprovedRecords(student.id);
+
+    const violations =
+        approved.filter(
+            r => r.kind === "violation"
+        );
+
+    const goods =
+        approved.filter(
+            r => r.kind === "good"
+        );
+
+    document.getElementById(
+        "studentViolationCount"
+    ).innerText =
+        violations.length;
+
+    document.getElementById(
+        "studentGoodCount"
+    ).innerText =
+        goods.length;
+
+    document.getElementById(
+        "studentStars"
+    ).innerText =
+        Number(student.stars || 0);
+
+    renderStudentRecords(student);
+    renderRewards(student);
+
+    document.getElementById(
+        "studentModal"
+    ).style.display = "flex";
+
+}
+
+
+/* =========================================================
+   ⭐ SAO & 🎁 ĐỔI QUÀ
+========================================================= */
+
+function ensureStarData(){
+    if(!Array.isArray(db.rewards)){
+        db.rewards = [
+            {id:1,name:"Đổi chỗ 1 ngày",cost:20},
+            {id:2,name:"Miễn bài tập",cost:65},
+            {id:3,name:"Gỡ điểm miệng",cost:15}
+        ];
+    }
+    if(!Array.isArray(db.rewardHistory))
+        db.rewardHistory = [];
+    if(!db.starAwards || typeof db.starAwards !== "object")
+        db.starAwards = {};
+
+    db.students.forEach(s=>{
+        if(typeof s.stars !== "number")
+            s.stars = 0;
+    });
+}
+
+function renderRewards(student){
+    ensureStarData();
+
+    const box = document.getElementById("rewardList");
+    if(!box) return;
+
+    const stars = Number(student.stars || 0);
+
+    box.innerHTML = `
+        <div style="padding:12px;margin-bottom:12px;border-radius:12px;background:#fff8df;font-size:18px">
+            ⭐ <strong>${stars}</strong> sao
+        </div>
+        ${db.rewards.map(r=>`
+            <div class="notification" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+                <div>
+                    🎁 <strong>${esc(r.name)}</strong><br>
+                    <small>Giá: ${r.cost} ⭐</small>
+                </div>
+                <button type="button" class="btn-purple"
+                    style="display:inline-block!important;visibility:visible!important;opacity:1!important;cursor:pointer!important;"
+                    data-student-id="${student.id}" data-reward-id="${r.id}">
+                    🎁 Đổi quà (${r.cost} ⭐)
+                </button>
+            </div>
+        `).join("")}
+    `;
+
+    // Bảo đảm nút đổi quà luôn nhận click, kể cả khi CSS/HTML trước đó can thiệp.
+    box.querySelectorAll("[data-reward-id]").forEach(btn => {
+        btn.addEventListener("click", function(e){
+            e.preventDefault();
+            e.stopPropagation();
+            redeemReward(Number(this.dataset.studentId), Number(this.dataset.rewardId));
+        });
+    });
+}
+
+async function redeemReward(studentId,rewardId){
+    ensureStarData();
+
+    const student = getStudent(studentId);
+    const reward = db.rewards.find(r=>r.id === rewardId);
+
+    if(!student || !reward) return;
+
+    const stars = Number(student.stars || 0);
+    if(stars < reward.cost){
+        alert(`Không đủ sao. Cần ${reward.cost} ⭐, hiện có ${stars} ⭐.`);
+        return;
+    }
+
+    if(!confirm(`Đổi "${reward.name}" với ${reward.cost} ⭐?`))
+        return;
+
+    student.stars = stars - reward.cost;
+
+    db.rewardHistory.push({
+        id: Date.now(),
+        studentId: student.id,
+        rewardId: reward.id,
+        rewardName: reward.name,
+        cost: reward.cost,
+        date: todayISO()
+    });
+
+    await saveDB();
+
+    document.getElementById("studentStars").innerText = student.stars;
+    renderRewards(student);
+
+    alert(`Đã đổi: ${reward.name}. Còn ${student.stars} ⭐.`);
+}
+
+function addStars(studentId,amount,reason=""){
+    const student = getStudent(studentId);
+    if(!student) return;
+
+    ensureStarData();
+    student.stars = Number(student.stars || 0) + Number(amount || 0);
+
+    db.rewardHistory.push({
+        id: Date.now(),
+        studentId: student.id,
+        rewardId: null,
+        rewardName: reason || "Cộng/trừ sao",
+        cost: -Number(amount || 0),
+        date: todayISO()
+    });
+    saveDB();
+    render();
+}
+
+
+/* =========================================================
+   RECORDS TRONG HỒ SƠ
+========================================================= */
+
+function renderStudentRecords(student){
+
+    const violations =
+        db.records.filter(
+            r =>
+                r.studentId === student.id &&
+                (
+                    r.kind === "violation"
+                )
+        );
+
+    const goods =
+        db.records.filter(
+            r =>
+                r.studentId === student.id &&
+                (
+                    r.kind === "good"
+                )
+        );
+
+    const vbox =
+        document.getElementById(
+            "violationList"
+        );
+
+    const gbox =
+        document.getElementById(
+            "goodList"
+        );
+
+    vbox.innerHTML = "";
+
+    gbox.innerHTML = "";
+
+    if(!violations.length){
+
+        vbox.innerHTML =
+            "<p>Chưa có vi phạm.</p>";
+
+    }
+
+    violations
+        .sort(
+            (a,b)=>
+                b.date.localeCompare(a.date)
+        )
+        .forEach(r=>{
+
+            const div =
+                document.createElement("div");
+
+            div.className =
+                r.status === "approved"
+                ? "item violation"
+                : "item pending";
+
+            div.innerHTML = `
+
+                <div class="item-row">
+
+                    <div>
+
+                        <b>${esc(r.type)}</b>
+
+                        <br>
+
+                        ${
+                            r.status === "approved"
+                            ?
+                            `<span class="bad">
+                                -${r.points} điểm
+                            </span>`
+                            :
+                            `<span>
+                                ⏳ Đang chờ duyệt
+                            </span>`
+                        }
+
+                        <br>
+
+                        <small>
+                            📅 ${formatDate(r.date)}
+                            — Tuần ${r.week}
+                        </small>
+
+                        ${
+                            r.note
+                            ?
+                            `<br>
+                             <small>
+                             ${esc(r.note)}
+                             </small>`
+                            :
+                            ""
+                        }
+
+                    </div>
+
+                    <div>
+
+                    ${
+                        canDeleteRecord(r)
+                        ?
+                        `
+                        <button
+                            class="btn-red"
+                            style="padding:6px 9px"
+                            onclick="openDeleteRequest(${r.id})">
+                            Xóa
+                        </button>
+                        `
+                        :
+                        ""
+                    }
+
+                    ${
+                        currentUser.role === "classLeader"
+                        &&
+                        r.status === "approved"
+                        ?
+                        `
+                        <button
+                            class="btn-orange"
+                            style="padding:6px 9px;margin-top:5px"
+                            onclick="openReport(${r.id})">
+                            Báo cáo
+                        </button>
+                        `
+                        :
+                        ""
+                    }
+
+                    </div>
+
+                </div>
+
+            `;
+
+            vbox.appendChild(div);
+
+        });
+
+
+    if(!goods.length){
+
+        gbox.innerHTML =
+            "<p>Chưa có việc tốt.</p>";
+
+    }
+
+    goods
+        .sort(
+            (a,b)=>
+                b.date.localeCompare(a.date)
+        )
+        .forEach(r=>{
+
+            const div =
+                document.createElement("div");
+
+            div.className =
+                r.status === "approved"
+                ? "item deed"
+                : "item pending";
+
+            div.innerHTML = `
+
+                <div class="item-row">
+
+                    <div>
+
+                        <b>${esc(r.type)}</b>
+
+                        <br>
+
+                        ${
+                            r.status === "approved"
+                            ?
+                            `<span class="good">
+                                +${r.points} điểm
+                            </span>`
+                            :
+                            `<span>
+                                ⏳ Đang chờ duyệt
+                            </span>`
+                        }
+
+                        <br>
+
+                        <small>
+                            📅 ${formatDate(r.date)}
+                            — Tuần ${r.week}
+                        </small>
+
+                        ${
+                            r.note
+                            ?
+                            `<br>
+                             <small>
+                             ${esc(r.note)}
+                             </small>`
+                            :
+                            ""
+                        }
+
+                    </div>
+
+                    <div>
+
+                    ${
+                        canDeleteRecord(r)
+                        ?
+                        `
+                        <button
+                            class="btn-red"
+                            style="padding:6px 9px"
+                            onclick="openDeleteRequest(${r.id})">
+                            Xóa
+                        </button>
+                        `
+                        :
+                        ""
+                    }
+
+                    ${
+                        currentUser.role === "classLeader"
+                        &&
+                        r.status === "approved"
+                        ?
+                        `
+                        <button
+                            class="btn-orange"
+                            style="padding:6px 9px;margin-top:5px"
+                            onclick="openReport(${r.id})">
+                            Báo cáo
+                        </button>
+                        `
+                        :
+                        ""
+                    }
+
+                    </div>
+
+                </div>
+
+            `;
+
+            gbox.appendChild(div);
+
+        });
+
+
+    renderRecordButtons(student);
+
+}
+
+
+/* =========================================================
+   QUYỀN XÓA
+========================================================= */
+
+function canDeleteRecord(record){
+
+    if(record.status !== "approved")
+        return false;
+
+    if(currentUser.role === "teacher")
+        return true;
+
+    if(
+        currentUser.role === "leader" &&
+        record.group === currentUser.group
+    )
+        return true;
+
+    return false;
+
+}
+
+
+/* =========================================================
+   NÚT THÊM VI PHẠM / VIỆC TỐT
+========================================================= */
+
+function renderRecordButtons(student){
+
+    const v =
+        document.getElementById(
+            "violationButtons"
+        );
+
+    const g =
+        document.getElementById(
+            "goodButtons"
+        );
+
+    v.innerHTML = "";
+    g.innerHTML = "";
+
+    if(
+        currentUser.role === "teacher" ||
+        (
+            currentUser.role === "leader" &&
+            currentUser.group === student.group
+        )
+    ){
+
+        v.innerHTML = `
+            <button
+                class="btn-red"
+                style="margin-top:10px"
+                onclick="openRecordModal('violation')">
+                + Thêm vi phạm
+            </button>
+        `;
+
+        g.innerHTML = `
+            <button
+                class="btn-green"
+                style="margin-top:10px"
+                onclick="openRecordModal('good')">
+                + Thêm việc tốt
+            </button>
+        `;
+
+    }
+
+}
+
+
+/* =========================================================
+   LOẠI VI PHẠM / VIỆC TỐT
+========================================================= */
+
+const violationTypes = [
+
+    ["5","Đi học muộn"],
+    ["5","Không làm bài"],
+    ["10","Không đồng phục"],
+    ["10","Gây mất trật tự"],
+    ["15","Không trực nhật"],
+    ["20","Vi phạm nghiêm trọng"]
+
+];
+
+const goodTypes = [
+
+    ["5","Giúp đỡ bạn bè"],
+    ["5","Phát biểu tích cực"],
+    ["10","Giúp giáo viên"],
+    ["10","Hoàn thành việc được giao"],
+    ["15","Việc tốt nổi bật"],
+    ["20","Thành tích đặc biệt"]
+
+];
+
+
+function updateRecordTypes(){
+
+    const kind =
+        document.getElementById(
+            "recordKind"
+        ).value;
+
+    const select =
+        document.getElementById(
+            "recordType"
+        );
+
+    const list =
+        kind === "violation"
+        ? violationTypes
+        : goodTypes;
+
+    select.innerHTML = "";
+
+    list.forEach(item=>{
+
+        const option =
+            document.createElement("option");
+
+        option.value = item[0];
+
+        option.textContent =
+            `${item[1]} (${kind==="violation"?"-":"+"}${item[0]})`;
+
+        select.appendChild(option);
+
+    });
+
+}
+
+
+/* =========================================================
+   MỞ RECORD
+========================================================= */
+
+function openRecordModal(kind){
+
+    const student =
+        getStudent(selectedStudentId);
+
+    if(!student)
+        return;
+
+    if(
+        currentUser.role === "leader" &&
+        currentUser.group !== student.group
+    ){
+
+        alert("Không có quyền.");
+
+        return;
+
+    }
+
+    document.getElementById(
+        "recordKind"
+    ).value = kind;
+
+    document.getElementById(
+        "recordDate"
+    ).value = todayISO();
+
+    document.getElementById(
+        "recordNote"
+    ).value = "";
+
+    updateRecordTypes();
+
+    document.getElementById(
+        "recordStudent"
+    ).innerText =
+        `Học sinh: ${student.name}`;
+
+    const notice =
+        document.getElementById(
+            "recordApprovalNotice"
+        );
+
+    if(currentUser.role === "classLeader"){
+
+        notice.classList.remove("hidden");
+
+    }else{
+
+        notice.classList.add("hidden");
+
+    }
+
+    document.getElementById(
+        "recordModal"
+    ).style.display = "flex";
+
+}
+
+
+/* =========================================================
+   LỚP TRƯỞNG GHI NHẬN
+========================================================= */
+
+function openClassLeaderProposal(){
+
+    if(
+        currentUser.role !== "classLeader"
+    )
+        return;
+
+    if(!selectedStudentId){
+
+        alert(
+            "Hãy chọn một học sinh trước."
+        );
+
+        return;
+
+    }
+
+    openRecordModal("violation");
+
+}
+
+
+/* =========================================================
+   THÊM RECORD
+========================================================= */
+
+function submitRecord(){
+
+    const student =
+        getStudent(selectedStudentId);
+
+    if(!student)
+        return;
+
+    const kind =
+        document.getElementById(
+            "recordKind"
+        ).value;
+
+    const select =
+        document.getElementById(
+            "recordType"
+        );
+
+    const points =
+        Number(select.value);
+
+    const type =
+        select.options[
+            select.selectedIndex
+        ].text
+        .replace(/\s*\([+-]\d+\)/,"");
+
+    const date =
+        document.getElementById(
+            "recordDate"
+        ).value ||
+        todayISO();
+
+    const note =
+        document.getElementById(
+            "recordNote"
+        ).value.trim();
+
+    const week =
+        getWeekFromDate(date);
+
+    const record = {
+
+        id:Date.now(),
+
+        studentId:student.id,
+
+        studentName:student.name,
+
+        group:student.group,
+
+        kind,
+
+        type,
+
+        points,
+
+        date,
+
+        week,
+
+        note,
+
+        createdBy:currentUser.username,
+
+        createdByRole:currentUser.role,
+
+        status:"approved",
+
+        createdAt:Date.now(),
+
+        teacherApproved:false,
+
+        classLeaderApproved:false
+
+    };
+
+
+    /* GV hoặc tổ trưởng */
+    if(
+        currentUser.role === "teacher" ||
+        currentUser.role === "leader"
+    ){
+
+        record.status =
+            "approved";
+
+        record.teacherApproved =
+            currentUser.role === "teacher";
+
+        record.classLeaderApproved =
+            currentUser.role === "classLeader";
+
+        db.records.push(record);
+
+        saveDB();
+
+        closeModal("recordModal");
+
+        render();
+
+        if(selectedStudentId)
+            openStudent(selectedStudentId);
+
+        alert(
+            "Đã ghi nhận thành công."
+        );
+
+        return;
+
+    }
+
+
+    /* Lớp trưởng */
+    if(
+        currentUser.role === "classLeader"
+    ){
+
+        record.status =
+            "pending";
+
+        record.teacherApproved = false;
+
+        record.classLeaderApproved = false;
+
+        db.proposals.push(record);
+
+        saveDB();
+
+        closeModal("recordModal");
+
+        render();
+
+        alert(
+            "Đã gửi đề xuất. Cần lớp trưởng và giáo viên duyệt trong 48 giờ."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   XÓA RECORD
+========================================================= */
+
+function openDeleteRequest(recordId){
+
+    const record =
+        db.records.find(
+            r => r.id === Number(recordId)
+        );
+
+    if(!record)
+        return;
+
+    if(
+        !canDeleteRecord(record)
+    ){
+
+        alert(
+            "Bạn không có quyền xóa mục này."
+        );
+
+        return;
+
+    }
+
+    selectedRecordId =
+        record.id;
+
+    const student =
+        getStudent(record.studentId);
+
+    document.getElementById(
+        "deleteRequestText"
+    ).innerHTML = `
+
+        Học sinh: <b>${esc(student.name)}</b><br>
+
+        ${
+            record.kind === "violation"
+            ? "Vi phạm"
+            : "Việc tốt"
+        }:
+        <b>${esc(record.type)}</b><br>
+
+        Ngày:
+        <b>${formatDate(record.date)}</b><br>
+
+        Điểm:
+        <b>
+        ${
+            record.kind === "violation"
+            ? "-"
+            : "+"
+        }${record.points}
+        </b>
+
+    `;
+
+    document.getElementById(
+        "deleteRequestModal"
+    ).style.display = "flex";
+
+}
+
+
+function submitDeleteRequest(){
+
+    const record =
+        db.records.find(
+            r => r.id === selectedRecordId
+        );
+
+    if(!record)
+        return;
+
+    /* GV xóa trực tiếp */
+    if(
+        currentUser.role === "teacher"
+    ){
+
+        permanentlyDeleteRecord(
+            record.id
+        );
+
+        closeModal(
+            "deleteRequestModal"
+        );
+
+        return;
+
+    }
+
+    /* Tổ trưởng gửi yêu cầu */
+    if(
+        currentUser.role === "leader"
+    ){
+
+        db.deleteRequests.push({
+
+            id:Date.now(),
+
+            recordId:record.id,
+
+            studentId:record.studentId,
+
+            group:record.group,
+
+            requestedBy:currentUser.username,
+
+            createdAt:Date.now(),
+
+            status:"pending",
+
+            classLeaderApproved:false
+
+        });
+
+        saveDB();
+
+        closeModal(
+            "deleteRequestModal"
+        );
+
+        alert(
+            "Đã gửi yêu cầu xóa cho lớp trưởng duyệt."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   XÓA HẲN + HOÀN ĐIỂM
+========================================================= */
+
+function permanentlyDeleteRecord(recordId){
+
+    const index =
+        db.records.findIndex(
+            r => r.id === Number(recordId)
+        );
+
+    if(index < 0)
+        return;
+
+    const record =
+        db.records[index];
+
+    db.records.splice(index,1);
+
+    saveDB();
+
+    render();
+
+    if(selectedStudentId)
+        openStudent(selectedStudentId);
+
+    if(
+        record.kind === "violation"
+    ){
+
+        alert(
+            `Đã xóa vi phạm. ${record.points} điểm đã được hoàn lại cho học sinh.`
+        );
+
+    }else{
+
+        alert(
+            `Đã xóa việc tốt. ${record.points} điểm cộng đã được hủy.`
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   REPORT
+========================================================= */
+
+function openReport(recordId){
+
+    if(
+        currentUser.role !== "classLeader"
+    )
+        return;
+
+    const record =
+        db.records.find(
+            r => r.id === Number(recordId)
+        );
+
+    if(!record)
+        return;
+
+    selectedRecordId =
+        record.id;
+
+    const student =
+        getStudent(record.studentId);
+
+    document.getElementById(
+        "reportInfo"
+    ).innerHTML = `
+
+        Học sinh:
+        <b>${esc(student.name)}</b><br>
+
+        ${
+            record.kind === "violation"
+            ? "Vi phạm"
+            : "Việc tốt"
+        }:
+        <b>${esc(record.type)}</b><br>
+
+        Ngày:
+        <b>${formatDate(record.date)}</b><br>
+
+        Điểm:
+        <b>
+        ${
+            record.kind === "violation"
+            ? "-"
+            : "+"
+        }${record.points}
+        </b>
+
+    `;
+
+    document.getElementById(
+        "reportReason"
+    ).value = "";
+
+    document.getElementById(
+        "reportModal"
+    ).style.display = "flex";
+
+}
+
+
+function submitReport(){
+
+    const record =
+        db.records.find(
+            r => r.id === selectedRecordId
+        );
+
+    if(!record)
+        return;
+
+    const reason =
+        document.getElementById(
+            "reportReason"
+        ).value.trim();
+
+    if(!reason){
+
+        alert(
+            "Hãy nhập lý do báo cáo."
+        );
+
+        return;
+
+    }
+
+    db.reports.push({
+
+        id:Date.now(),
+
+        recordId:record.id,
+
+        studentId:record.studentId,
+
+        group:record.group,
+
+        reason,
+
+        reporter:currentUser.username,
+
+        createdAt:Date.now(),
+
+        status:"open"
+
+    });
+
+    saveDB();
+
+    closeModal("reportModal");
+
+    render();
+
+    alert(
+        "Đã gửi báo cáo cho giáo viên và tổ trưởng."
+    );
+
+}
+
+
+/* =========================================================
+   DỌN ĐỀ XUẤT QUÁ 48 GIỜ
+========================================================= */
+
+function cleanupExpiredProposals(){
+
+    const now =
+        Date.now();
+
+    const limit =
+        48 * 60 * 60 * 1000;
+
+    db.proposals =
+        db.proposals.filter(p=>{
+
+            if(
+                p.status !== "pending"
+            )
+                return true;
+
+            if(
+                now - p.createdAt >
+                limit
+            ){
+
+                return false;
+
+            }
+
+            return true;
+
+        });
+
+    saveDB();
+
+}
+
+
+/* =========================================================
+   DUYỆT ĐỀ XUẤT
+========================================================= */
+
+function openPendingApprovals(){
+
+    if(
+        currentUser.role !== "teacher"
+    )
+        return;
+
+    showApprovalList(
+        "teacher"
+    );
+
+}
+
+
+function openClassLeaderApprovals(){
+
+    if(
+        currentUser.role !== "classLeader"
+    )
+        return;
+
+    showApprovalList(
+        "classLeader"
+    );
+
+}
+
+
+function showApprovalList(role){
+
+    cleanupExpiredProposals();
+
+    const box =
+        document.getElementById(
+            "approvalContent"
+        );
+
+    document.getElementById(
+        "approvalTitle"
+    ).innerText =
+        "⏳ Đề xuất vi phạm / việc tốt";
+
+    const proposals =
+        db.proposals.filter(
+            p => p.status === "pending"
+        );
+
+    if(!proposals.length){
+
+        box.innerHTML =
+            `<div class="notice">
+                Không có đề xuất đang chờ.
+            </div>`;
+
+    }else{
+
+        box.innerHTML = "";
+
+        proposals.forEach(p=>{
+
+            const remaining =
+                Math.max(
+                    0,
+                    48 -
+                    Math.floor(
+                        (
+                            Date.now() -
+                            p.createdAt
+                        ) /
+                        3600000
+                    )
+                );
+
+            const already =
+                role === "teacher"
+                ? p.teacherApproved
+                : p.classLeaderApproved;
+
+            const div =
+                document.createElement("div");
+
+            div.className =
+                "item pending";
+
+            div.innerHTML = `
+
+                <div>
+
+                    <b>
+                    ${esc(p.studentName)}
+                    </b>
+
+                    - Tổ ${p.group}
+
+                    <br>
+
+                    ${
+                        p.kind === "violation"
+                        ? "📕 Vi phạm"
+                        : "🌟 Việc tốt"
+                    }:
+                    <b>${esc(p.type)}</b>
+
+                    <br>
+
+                    Điểm:
+                    ${
+                        p.kind === "violation"
+                        ? "-"
+                        : "+"
+                    }${p.points}
+
+                    <br>
+
+                    📅 ${formatDate(p.date)}
+
+                    <br>
+
+                    Người đề xuất:
+                    ${esc(p.createdBy)}
+
+                    <br>
+
+                    ⏰ Còn khoảng:
+                    ${remaining} giờ
+
+                    ${
+                        p.note
+                        ?
+                        `<br>
+                         Ghi chú:
+                         ${esc(p.note)}`
+                        :
+                        ""
+                    }
+
+                </div>
+
+                <div style="margin-top:10px">
+
+                    ${
+                        already
+                        ?
+                        `
+                        <span class="badge good-badge">
+                            Đã duyệt
+                        </span>
+                        `
+                        :
+                        `
+                        <button
+                            class="btn-green"
+                            onclick="approveProposal(
+                                ${p.id},
+                                '${role}'
+                            )">
+                            ✓ Duyệt
+                        </button>
+
+                        <button
+                            class="btn-red"
+                            onclick="rejectProposal(${p.id})">
+                            ✕ Từ chối
+                        </button>
+                        `
+                    }
+
+                </div>
+
+            `;
+
+            box.appendChild(div);
+
+        });
+
+    }
+
+    document.getElementById(
+        "approvalModal"
+    ).style.display = "flex";
+
+}
+
+
+function approveProposal(id,role){
+
+    const p =
+        db.proposals.find(
+            x => x.id === Number(id)
+        );
+
+    if(!p)
+        return;
+
+    if(role === "teacher")
+        p.teacherApproved = true;
+
+    if(role === "classLeader")
+        p.classLeaderApproved = true;
+
+    if(
+        p.teacherApproved &&
+        p.classLeaderApproved
+    ){
+
+        p.status = "approved";
+
+        db.records.push({
+
+            ...p,
+
+            status:"approved"
+
+        });
+
+        db.proposals =
+            db.proposals.filter(
+                x => x.id !== p.id
+            );
+
+        saveDB();
+
+        alert(
+            "Đã đủ 2 bên duyệt. Đề xuất đã được đưa vào hệ thống và tính điểm."
+        );
+
+    }else{
+
+        saveDB();
+
+        alert(
+            "Đã ghi nhận lượt duyệt. Đang chờ bên còn lại."
+        );
+
+    }
+
+    showApprovalList(role);
+
+    render();
+
+}
+
+
+function rejectProposal(id){
+
+    const p =
+        db.proposals.find(
+            x => x.id === Number(id)
+        );
+
+    if(!p)
+        return;
+
+    if(
+        !confirm(
+            "Từ chối đề xuất này?"
+        )
+    )
+        return;
+
+    db.proposals =
+        db.proposals.filter(
+            x => x.id !== p.id
+        );
+
+    saveDB();
+
+    showApprovalList(
+        currentUser.role
+    );
+
+}
+
+
+/* =========================================================
+   DUYỆT XÓA
+========================================================= */
+
+function openDeleteRequests(){
+
+    if(
+        currentUser.role !== "classLeader"
+    )
+        return;
+
+    const box =
+        document.getElementById(
+            "approvalContent"
+        );
+
+    document.getElementById(
+        "approvalTitle"
+    ).innerText =
+        "🗑 Yêu cầu xóa của tổ trưởng";
+
+    const requests =
+        db.deleteRequests.filter(
+            r => r.status === "pending"
+        );
+
+    if(!requests.length){
+
+        box.innerHTML =
+            `<div class="notice">
+                Không có yêu cầu xóa.
+            </div>`;
+
+    }else{
+
+        box.innerHTML = "";
+
+        requests.forEach(req=>{
+
+            const record =
+                db.records.find(
+                    r => r.id === req.recordId
+                );
+
+            if(!record)
+                return;
+
+            const student =
+                getStudent(
+                    record.studentId
+                );
+
+            const div =
+                document.createElement("div");
+
+            div.className =
+                "item delete-pending";
+
+            div.innerHTML = `
+
+                <b>
+                ${esc(student.name)}
+                </b>
+
+                - Tổ ${record.group}
+
+                <br>
+
+                ${
+                    record.kind === "violation"
+                    ? "📕 Vi phạm"
+                    : "🌟 Việc tốt"
+                }:
+                <b>${esc(record.type)}</b>
+
+                <br>
+
+                Điểm:
+                ${
+                    record.kind === "violation"
+                    ? "-"
+                    : "+"
+                }${record.points}
+
+                <br>
+
+                📅 ${formatDate(record.date)}
+
+                <br>
+
+                Người yêu cầu:
+                ${esc(req.requestedBy)}
+
+                <div style="margin-top:10px">
+
+                    <button
+                        class="btn-green"
+                        onclick="approveDelete(${req.id})">
+                        ✓ Duyệt xóa
+                    </button>
+
+                    <button
+                        class="btn-red"
+                        onclick="rejectDelete(${req.id})">
+                        ✕ Từ chối
+                    </button>
+
+                </div>
+
+            `;
+
+            box.appendChild(div);
+
+        });
+
+    }
+
+    document.getElementById(
+        "approvalModal"
+    ).style.display = "flex";
+
+}
+
+
+function approveDelete(requestId){
+
+    const req =
+        db.deleteRequests.find(
+            r => r.id === Number(requestId)
+        );
+
+    if(!req)
+        return;
+
+    const record =
+        db.records.find(
+            r => r.id === req.recordId
+        );
+
+    if(!record)
+        return;
+
+    req.status =
+        "approved";
+
+    permanentlyDeleteRecord(
+        record.id
+    );
+
+    db.deleteRequests =
+        db.deleteRequests.filter(
+            r => r.id !== req.id
+        );
+
+    saveDB();
+
+    openDeleteRequests();
+
+}
+
+
+function rejectDelete(requestId){
+
+    db.deleteRequests =
+        db.deleteRequests.filter(
+            r => r.id !== Number(requestId)
+        );
+
+    saveDB();
+
+    openDeleteRequests();
+
+}
+
+
+/* =========================================================
+   THÔNG BÁO
+========================================================= */
+
+function renderNotifications(){
+
+    const panel =
+        document.getElementById(
+            "notificationPanel"
+        );
+
+    const box =
+        document.getElementById(
+            "notificationContent"
+        );
+
+    let html = "";
+
+    /* Báo cáo cho GV */
+    if(
+        currentUser.role === "teacher"
+    ){
+
+        const reports =
+            db.reports.filter(
+                r => r.status === "open"
+            );
+
+        reports.forEach(r=>{
+
+            const student =
+                getStudent(r.studentId);
+
+            const record =
+                db.records.find(
+                    x => x.id === r.recordId
+                );
+
+            if(!record || !student)
+                return;
+
+            html += `
+
+                <div class="notification">
+
+                    🚨 <strong>Báo cáo chấm sai</strong>
+
+                    <br>
+
+                    ${esc(student.name)}
+                    - Tổ ${record.group}
+
+                    <br>
+
+                    ${esc(record.type)}
+
+                    <br>
+
+                    Lý do:
+                    ${esc(r.reason)}
+
+                    <br>
+
+                    Người báo cáo:
+                    ${esc(r.reporter)}
+
+                    <br><br>
+
+                    <button
+                        class="btn-green"
+                        onclick="closeReport(${r.id})">
+                        Đánh dấu đã xử lý
+                    </button>
+
+                </div>
+
+            `;
+
+        });
+
+    }
+
+
+    /* Báo cáo cho tổ trưởng */
+    if(
+        currentUser.role === "leader"
+    ){
+
+        const reports =
+            db.reports.filter(
+                r =>
+                    r.status === "open" &&
+                    r.group === currentUser.group
+            );
+
+        reports.forEach(r=>{
+
+            const student =
+                getStudent(r.studentId);
+
+            const record =
+                db.records.find(
+                    x => x.id === r.recordId
+                );
+
+            if(!record || !student)
+                return;
+
+            html += `
+
+                <div class="notification">
+
+                    🚨 <strong>
+                    Lớp trưởng báo cáo
+                    </strong>
+
+                    <br>
+
+                    ${esc(student.name)}
+
+                    <br>
+
+                    ${esc(record.type)}
+
+                    <br>
+
+                    Lý do:
+                    ${esc(r.reason)}
+
+                    <br><br>
+
+                    <button
+                        class="btn-green"
+                        onclick="closeReport(${r.id})">
+                        Đã xem
+                    </button>
+
+                </div>
+
+            `;
+
+        });
+
+    }
+
+
+    /* Lớp trưởng thấy yêu cầu xóa */
+
+    if(
+        currentUser.role === "classLeader"
+    ){
+
+        const count =
+            db.deleteRequests.filter(
+                r => r.status === "pending"
+            ).length;
+
+        if(count){
+
+            html += `
+
+                <div class="notification">
+
+                    🗑 Có <strong>
+                    ${count}
+                    </strong>
+                    yêu cầu xóa đang chờ bạn duyệt.
+
+                    <br><br>
+
+                    <button
+                        class="btn-purple"
+                        onclick="openDeleteRequests()">
+                        Xem yêu cầu
+                    </button>
+
+                </div>
+
+            `;
+
+        }
+
+    }
+
+
+    if(
+        currentUser.role === "teacher"
+    ){
+
+        const count =
+            db.proposals.filter(
+                p => p.status === "pending"
+            ).length;
+
+        if(count){
+
+            html += `
+
+                <div class="notification">
+
+                    ⏳ Có <strong>
+                    ${count}
+                    </strong>
+                    đề xuất đang chờ duyệt.
+
+                    <br><br>
+
+                    <button
+                        class="btn-purple"
+                        onclick="openPendingApprovals()">
+                        Xem đề xuất
+                    </button>
+
+                </div>
+
+            `;
+
+        }
+
+    }
+
+
+    if(html){
+
+        box.innerHTML = html;
+
+        panel.classList.remove(
+            "hidden"
+        );
+
+    }else{
+
+        panel.classList.add(
+            "hidden"
+        );
+
+    }
+
+}
+
+
+function closeReport(id){
+
+    const report =
+        db.reports.find(
+            r => r.id === Number(id)
+        );
+
+    if(!report)
+        return;
+
+    report.status =
+        "closed";
+
+    saveDB();
+
+    render();
+
+}
+
+
+/* =========================================================
+   THÊM HỌC SINH
+========================================================= */
+
+function openAddStudent(){
+
+    if(
+        currentUser.role !== "teacher"
+    ){
+
+        alert(
+            "Chỉ giáo viên được thêm học sinh."
+        );
+
+        return;
+
+    }
+
+    document.getElementById(
+        "newStudentName"
+    ).value = "";
+
+    document.getElementById(
+        "addStudentModal"
+    ).style.display = "flex";
+
+}
+
+
+async function addStudent(){
+
+    if(!currentUser || currentUser.role !== "teacher"){
+        alert("Chỉ giáo viên được thêm học sinh.");
+        return;
+    }
+
+    const name =
+        document.getElementById(
+            "newStudentName"
+        ).value.trim();
+
+    const group =
+        Number(
+            document.getElementById(
+                "newStudentGroup"
+            ).value
+        );
+
+    if(!name){
+
+        alert(
+            "Hãy nhập họ tên."
+        );
+
+        return;
+
+    }
+
+    const id =
+        db.students.length
+        ?
+        Math.max(
+            ...db.students.map(
+                s => Number(s.id) || 0
+            )
+        ) + 1
+        :
+        1;
+
+    db.students.push({
+
+        id,
+
+        name,
+
+        group,
+
+        present:true,
+
+        initialScore:100
+
+    });
+
+    saveDB();
+
+    closeModal(
+        "addStudentModal"
+    );
+
+    render();
+
+}
+
+
+/* =========================================================
+   XÓA HỌC SINH
+========================================================= */
+
+function deleteStudent(id){
+
+    if(
+        currentUser.role !== "teacher"
+    )
+        return;
+
+    const student =
+        getStudent(id);
+
+    if(!student)
+        return;
+
+    if(
+        !confirm(
+            `Xóa học sinh "${student.name}"?`
+        )
+    )
+        return;
+
+    db.students =
+        db.students.filter(
+            s => s.id !== id
+        );
+
+    db.records =
+        db.records.filter(
+            r => r.studentId !== id
+        );
+
+    saveDB();
+
+    render();
+
+    alert("Đã xóa học sinh.");
+
+}
+
+
+/* =========================================================
+   CÀI ĐẶT NĂM HỌC
+========================================================= */
+
+function saveSchoolStart(){
+
+    if(
+        currentUser.role !== "teacher"
+    )
+        return;
+
+    const date =
+        document.getElementById(
+            "schoolStartDate"
+        ).value;
+
+    if(!date){
+
+        alert(
+            "Chọn ngày bắt đầu."
+        );
+
+        return;
+
+    }
+
+    db.settings.startDate =
+        date;
+
+    saveDB();
+
+    render();
+
+    alert(
+        "Đã lưu ngày bắt đầu năm học."
+    );
+
+}
+
+
+/* =========================================================
+   LỊCH SỬ TUẦN
+========================================================= */
+
+function createSnapshot(week){
+
+    if(
+        week < 1 ||
+        week > MAX_WEEKS
+    )
+        return;
+
+    const students =
+        db.students.map(s=>{
+
+            const records =
+                getApprovedRecords(
+                    s.id
+                ).filter(
+                    r => r.week === week
+                );
+
+            let score =
+                Number(
+                    s.initialScore || 100
+                );
+
+            records.forEach(r=>{
+
+                if(r.kind === "violation")
+                    score -= r.points;
+                else
+                    score += r.points;
+
+            });
+
+            score =
+                Math.max(
+                    0,
+                    Math.min(100,score)
+                );
+
+            return {
+
+                id:s.id,
+
+                name:s.name,
+
+                group:s.group,
+
+                score,
+
+                ranking:ranking(score)
+
+            };
+
+        });
+
+
+    const groups = {};
+
+    for(let g=1;g<=4;g++){
+
+        const list =
+            students.filter(
+                s => s.group === g
+            );
+
+        const average =
+            list.length
+            ?
+            Number(
+                (
+                    list.reduce(
+                        (sum,s)=>
+                            sum+s.score,
+                        0
+                    ) /
+                    list.length
+                ).toFixed(1)
+            )
+            :
+            0;
+
+        groups[g] = {
+
+            average,
+
+            ranking:
+                ranking(average),
+
+            students:list
+
+        };
+
+    }
+
+
+    db.history[week] = {
+
+        week,
+
+        date:todayISO(),
+
+        students,
+
+        groups
+
+    };
+
+}
+
+
+async function applyWeeklyStarAwards(){
+    ensureStarData();
+    const current = getCurrentWeek();
+    if(current <= 1) return false;
+
+    const awardKey = String(current);
+    if(db.starAwards[awardKey]) return false;
+
+    const previousWeek = current - 1;
+    if(!db.history[previousWeek])
+        createSnapshot(previousWeek);
+
+    const snapshot = db.history[previousWeek];
+    if(!snapshot || !Array.isArray(snapshot.students)) return false;
+
+    snapshot.students.forEach(result => {
+        const student = getStudent(result.id);
+        if(!student) return;
+
+        let amount = 0;
+        if(result.ranking === "Xuất sắc") amount = 20;
+        else if(result.ranking === "Tốt") amount = 15;
+        else if(result.ranking === "Khá") amount = 5;
+        else if(result.ranking === "Yếu" || result.ranking === "Tệ") amount = -30;
+
+        if(amount !== 0){
+            student.stars = Number(student.stars || 0) + amount;
+            db.rewardHistory.push({
+                id: Date.now() + result.id,
+                studentId: student.id,
+                rewardId: null,
+                rewardName: `Xếp loại tuần ${previousWeek}: ${result.ranking}`,
+                cost: -amount,
+                date: todayISO()
+            });
+        }
+    });
+
+    db.starAwards[awardKey] = {
+        week: current,
+        basedOnWeek: previousWeek,
+        date: todayISO()
+    };
+    return true;
+}
+
+async function autoCreateHistory(){
+
+    const current =
+        getCurrentWeek();
+
+    for(
+        let w=1;
+        w<current;
+        w++
+    ){
+
+        if(!db.history[w]){
+
+            createSnapshot(w);
+
+        }
+
+    }
+
+    const awarded = await applyWeeklyStarAwards();
+    if(awarded) await saveDB();
+    else await saveDB();
+
+}
+
+
+/* =========================================================
+   MỞ LỊCH SỬ
+========================================================= */
+
+async function openHistory(){
+
+    if(
+        currentUser.role !== "teacher"
+    )
+        return;
+
+    autoCreateHistory();
+
+    const current =
+        getCurrentWeek();
+
+    const list =
+        document.getElementById(
+            "weekList"
+        );
+
+    list.innerHTML = "";
+
+    for(
+        let w=1;
+        w<=current;
+        w++
+    ){
+
+        const btn =
+            document.createElement(
+                "button"
+            );
+
+        btn.className =
+            "week-btn";
+
+        btn.innerText =
+            "Tuần "+w;
+
+        btn.onclick = () => {
+
+            document
+                .querySelectorAll(
+                    ".week-btn"
+                )
+                .forEach(
+                    x =>
+                        x.classList.remove(
+                            "active"
+                        )
+                );
+
+            btn.classList.add(
+                "active"
+            );
+
+            showHistoryWeek(w);
+
+        };
+
+        list.appendChild(btn);
+
+    }
+
+    document.getElementById(
+        "historyModal"
+    ).style.display = "flex";
+
+    const first =
+        list.firstElementChild;
+
+    if(first)
+        first.classList.add(
+            "active"
+        );
+
+    showHistoryWeek(
+        current
+    );
+
+}
+
+
+/* =========================================================
+   HIỂN THỊ LỊCH SỬ
+========================================================= */
+
+function showHistoryWeek(week){
+
+    if(!db.history[week]){
+
+        createSnapshot(week);
+
+        saveDB();
+
+    }
+
+    const data =
+        db.history[week];
+
+    const box =
+        document.getElementById(
+            "historyContent"
+        );
+
+    let html = `
+
+        <h3>
+            Kết quả Tuần ${week}
+        </h3>
+
+        <div class="table-wrap">
+
+        <table>
+
+        <thead>
+
+        <tr>
+            <th>Học sinh</th>
+            <th>Tổ</th>
+            <th>Điểm</th>
+            <th>Xếp loại</th>
+        </tr>
+
+        </thead>
+
+        <tbody>
+    `;
+
+    data.students.forEach(s=>{
+
+        html += `
+
+            <tr>
+
+                <td>${esc(s.name)}</td>
+
+                <td>Tổ ${s.group}</td>
+
+                <td><b>${s.score}</b></td>
+
+                <td>
+                    ${badge(s.score)}
+                </td>
+
+            </tr>
+
+        `;
+
+    });
+
+    html += `
+
+        </tbody>
+
+        </table>
+
+        </div>
+
+        <h3>
+            Xếp loại từng tổ
+        </h3>
+
+    `;
+
+
+    for(let g=1;g<=4;g++){
+
+        const group =
+            data.groups[g];
+
+        html += `
+
+            <div class="item"
+                 style="background:#f7f3e8">
+
+                <b>Tổ ${g}</b>
+
+                <br>
+
+                Điểm trung bình:
+                <strong>
+                    ${group.average}
+                </strong>
+
+                <br>
+
+                Xếp loại:
+                ${badge(group.average)}
+
+            </div>
+
+        `;
+
+    }
+
+    box.innerHTML = html;
+
+}
+
+
+/* =========================================================
+   XẾP LOẠI TUẦN
+========================================================= */
+
+async function openWeeklyRanking(){
+
+    if(
+        currentUser.role !== "teacher"
+    )
+        return;
+
+    autoCreateHistory();
+
+    const current =
+        getCurrentWeek();
+
+    const select =
+        document.getElementById(
+            "rankingWeek"
+        );
+
+    select.innerHTML = "";
+
+    for(
+        let w=1;
+        w<=current;
+        w++
+    ){
+
+        const option =
+            document.createElement(
+                "option"
+            );
+
+        option.value = w;
+
+        option.textContent =
+            "Tuần "+w;
+
+        select.appendChild(
+            option
+        );
+
+    }
+
+    select.value =
+        current;
+
+    renderRanking(current);
+
+    document.getElementById(
+        "rankingModal"
+    ).style.display = "flex";
+
+}
+
+
+function renderRanking(week){
+
+    if(!db.history[week])
+        createSnapshot(week);
+
+    const data =
+        db.history[week];
+
+    const box =
+        document.getElementById(
+            "rankingContent"
+        );
+
+    let html = `
+
+        <div class="notice">
+            Tổng kết Tuần ${week}
+        </div>
+
+        <div class="table-wrap">
+
+        <table>
+
+        <thead>
+
+        <tr>
+
+            <th>Học sinh</th>
+            <th>Tổ</th>
+            <th>Điểm</th>
+            <th>Xếp loại</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+    `;
+
+    data.students.forEach(s=>{
+
+        html += `
+
+            <tr>
+
+                <td>${esc(s.name)}</td>
+
+                <td>Tổ ${s.group}</td>
+
+                <td>${s.score}</td>
+
+                <td>
+                    ${badge(s.score)}
+                </td>
+
+            </tr>
+
+        `;
+
+    });
+
+    html += `
+        </tbody>
+        </table>
+        </div>
+
+        <h3>
+            Xếp loại 4 tổ
+        </h3>
+    `;
+
+    for(let g=1;g<=4;g++){
+
+        const group =
+            data.groups[g];
+
+        html += `
+
+            <div class="item"
+                 style="background:#f7f3e8">
+
+                <b>Tổ ${g}</b>
+
+                <br>
+
+                Điểm TB:
+                <strong>
+                    ${group.average}
+                </strong>
+
+                <br>
+
+                ${badge(group.average)}
+
+            </div>
+
+        `;
+
+    }
+
+    box.innerHTML = html;
+
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+function closeModal(id){
+
+    document.getElementById(
+        id
+    ).style.display = "none";
+
+}
+
+
+/* =========================================================
+   KHỞI ĐỘNG
+========================================================= */
+
+async function startApp(){
+
+    const button =
+        document.getElementById("loginButton");
+
+    await loadDB();
+
+    if(button){
+        button.disabled = false;
+        button.innerText = "Đăng nhập";
+    }
+
+    if(db){
+        await autoCreateHistory();
+
+        if(!db.accounts){
+            showAccountSetup();
+        }
+    }
+
+    document
+        .getElementById("password")
+        .addEventListener(
+            "keydown",
+            e => {
+
+                if(e.key === "Enter")
+                    login();
+
+            }
+        );
+}
+
+startApp();
+
+</script>
+
+</body>
+</html>
